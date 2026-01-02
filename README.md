@@ -1,3 +1,108 @@
+# Notes App – React Native + Supabase
+
+## Overview
+
+This is a simple Notes application built with React Native and Supabase. It supports authentication, secure CRUD operations, and a clean UI. Each user can only see and manage their own notes.
+
+---
+
+## 🚀 Project Setup & Running Locally
+
+1. **Clone the repository:**
+   ```sh
+   git clone <your-repo-url>
+   cd AppcrewAssignment
+   ```
+2. **Install dependencies:**
+   ```sh
+   npm install
+   # or
+   yarn install
+   ```
+3. **Configure Supabase:**
+   - Update `src/lib/supabase.js` with your Supabase project URL and anon key if needed.
+4. **Run Metro bundler:**
+   ```sh
+   npm start
+   # or
+   yarn start
+   ```
+5. **Run on Android:**
+   ```sh
+   npm run android
+   # or
+   yarn android
+   ```
+6. **Build APK:**
+   ```sh
+   cd android && ./gradlew assembleDebug
+   # APK will be in android/app/build/outputs/apk/debug/
+   ```
+
+---
+
+## 🗄️ Supabase Schema
+
+### Table: `notes`
+
+| Field      | Type        | Description           |
+| ---------- | ----------- | --------------------- |
+| id         | uuid (PK)   | Unique note ID        |
+| title      | text        | Note title            |
+| content    | text        | Note content          |
+| created_at | timestamptz | Creation timestamp    |
+| updated_at | timestamptz | Last update timestamp |
+| user_id    | uuid (FK)   | Owner (auth.users.id) |
+
+**Row-level security:** Only allow users to access their own notes.
+
+**Policies Example:**
+
+```sql
+-- Enable RLS
+alter table notes enable row level security;
+-- Policy: Only owner can access
+create policy "Users can access own notes" on notes
+  for all using (auth.uid() = user_id);
+```
+
+---
+
+## 🔐 Authentication Approach
+
+- Uses Supabase Auth (email & password)
+- Session is persisted using AsyncStorage
+- User stays logged in after app restart
+- Logout is available in the app
+
+---
+
+## 🔎 Features
+
+- Sign up, login, logout
+- Create, edit, delete, and view notes (user-specific)
+- Search notes by title (client-side)
+- Clean, readable UI
+
+---
+
+## ⚙️ Assumptions & Trade-offs
+
+- Only one additional feature (search) is implemented as per assignment
+- No offline support (search option chosen)
+- Supabase keys are stored in code for demo purposes (replace for production)
+- No Expo Go, no other backend, no private repo
+
+---
+
+## 📱 APK
+
+- Build the APK using the instructions above. Test on a real device or emulator.
+
+---
+
+## Original React Native CLI Instructions
+
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
